@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invisible Drummer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-main">INVISIBLE</span>
+      <span class="logo-sub">DRUMMER</span>
+    </div>
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-label" id="statusLabel">CONNECTING</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Left: camera feed + landmark overlay -->
+    <section class="camera-panel">
+      <div class="panel-label">CAMERA FEED</div>
+      <div class="camera-wrapper">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="scan-line"></div>
+      </div>
+      <div class="hand-status" id="handStatus">NO HAND DETECTED</div>
+    </section>
+
+    <!-- Right: drum pads grid -->
+    <section class="pads-panel">
+      <div class="panel-label">DRUM MAPPING</div>
+
+      <div class="pads-grid">
+        <div class="pad" id="pad-hihat" data-drum="hihat">
+          <div class="pad-finger">INDEX</div>
+          <div class="pad-name">HI-HAT</div>
+          <div class="pad-glyph">◈</div>
+        </div>
+        <div class="pad" id="pad-snare" data-drum="snare">
+          <div class="pad-finger">MIDDLE</div>
+          <div class="pad-name">SNARE</div>
+          <div class="pad-glyph">◆</div>
+        </div>
+        <div class="pad" id="pad-kick" id="pad-kick" data-drum="kick">
+          <div class="pad-finger">RING</div>
+          <div class="pad-name">KICK</div>
+          <div class="pad-glyph">●</div>
+        </div>
+        <div class="pad" id="pad-tom" data-drum="tom">
+          <div class="pad-finger">PINKY</div>
+          <div class="pad-name">TOM</div>
+          <div class="pad-glyph">◉</div>
+        </div>
+        <div class="pad pad-wide" id="pad-clap" data-drum="clap">
+          <div class="pad-finger">THUMB</div>
+          <div class="pad-name">CLAP</div>
+          <div class="pad-glyph">⬡</div>
+        </div>
+      </div>
+
+      <!-- Beat visualizer -->
+      <div class="panel-label" style="margin-top: 2rem;">BEAT HISTORY</div>
+      <div class="beat-track" id="beatTrack"></div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-val" id="statBPM">—</div>
+          <div class="stat-key">EST. BPM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statHits">0</div>
+          <div class="stat-key">TOTAL HITS</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statLatency">—</div>
+          <div class="stat-key">LATENCY ms</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>MEDIAPIPE HANDS · FASTAPI · PYGAME</span>
+    <span id="fps">— FPS</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
